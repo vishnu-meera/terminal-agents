@@ -2,6 +2,7 @@ import type OpenAI from 'openai'
 import { generateImage } from './tools/generateImage'
 import { reddit } from './tools/reddit'
 import { dadJoke } from './tools/dadJoke'
+import { programmingJoke } from './tools/programmingJoke'
 
 export const runTool = async (
   toolCall: OpenAI.Chat.Completions.ChatCompletionMessageToolCall,
@@ -21,6 +22,9 @@ export const runTool = async (
 
     case 'reddit':
       return reddit(input)
+
+    case 'programming_joke':
+      return programmingJoke(input.toolArgs)
 
     default:
       throw new Error(`Unknown tool: ${toolCall.function.name}`)

@@ -59,7 +59,7 @@ export const logMessage = (message: AIMessage) => {
       const match = message.content.match(/https?:\/\/[^\s)]+/)
       if(match){
         got(match[0]).buffer().then(buf=>{
-          terminalImage.buffer(buf, { height: "30%" }).then(imageBuf=>console.log(imageBuf))
+          terminalImage.buffer(buf, { height: "50%" }).then(imageBuf=>console.log(imageBuf))
         })
       }
     }
